@@ -1,4 +1,4 @@
-<h1 align="center">About me · takeiteasy-vmax</h1>
+<h1 align="center">About me</h1>
 
 <p align="center"><b>Embedded Linux Developer · Kernel &amp; Device Drivers · ARM</b></p>
 
@@ -8,7 +8,7 @@
   <a href="https://github.com/takeiteasy-vmax/takeiteasy-vmax/actions/workflows/profile-activity.yml"><img src="https://github.com/takeiteasy-vmax/takeiteasy-vmax/actions/workflows/profile-activity.yml/badge.svg" alt="Profile activity update" /></a>
 </p>
 
-## About me
+## Professional profile
 
 在职嵌入式 Linux 开发工程师，持续深入 Linux 系统开发与 ARM 平台实践，尤其关注 **Linux 内核、底层驱动及 BSP 开发**。
 
