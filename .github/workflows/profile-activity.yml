@@ -1,4 +1,4 @@
-name: Update profile activity
+name: 更新 GitHub 活动图
 
 on:
   schedule:
@@ -38,6 +38,8 @@ jobs:
             dist/contribution-snake-dark.svg?palette=github-dark&color_snake=orchid
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Add Chinese calendar labels
+        run: python3 scripts/profile_metrics.py --label-snake
       - name: Publish charts
         shell: bash
         run: |

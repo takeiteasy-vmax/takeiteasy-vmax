@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://github.com/takeiteasy-vmax?tab=repositories"><img src="https://img.shields.io/badge/Open%20Source-24292e?style=flat-square&logo=github&logoColor=white" alt="Open source repositories" /></a>
   <img src="https://img.shields.io/badge/Focus-Embedded%20Linux-7C3AED?style=flat-square&logo=linux&logoColor=white" alt="Embedded Linux" />
-  <a href="https://github.com/takeiteasy-vmax/takeiteasy-vmax/actions/workflows/profile-activity.yml"><img src="https://github.com/takeiteasy-vmax/takeiteasy-vmax/actions/workflows/profile-activity.yml/badge.svg" alt="Profile activity update" /></a>
+  <a href="https://github.com/takeiteasy-vmax/takeiteasy-vmax/actions/workflows/profile-activity.yml"><img src="https://github.com/takeiteasy-vmax/takeiteasy-vmax/actions/workflows/profile-activity.yml/badge.svg" alt="GitHub 活动更新状态" /></a>
 </p>
 
 ## Hello, world! 👋
@@ -53,25 +53,25 @@ flowchart LR
 ![Buildroot](https://img.shields.io/badge/Buildroot-EDA928?style=for-the-badge)
 ![U-Boot](https://img.shields.io/badge/U--Boot-3B6EA5?style=for-the-badge)
 
-## GitHub activity
+## GitHub 活动
 
 <div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/takeiteasy-vmax/takeiteasy-vmax/output/overview-dark.svg" />
-    <img alt="GitHub contribution statistics for the past year" src="https://raw.githubusercontent.com/takeiteasy-vmax/takeiteasy-vmax/output/overview-light.svg" width="49%" />
+    <img alt="过去一年 GitHub 贡献统计" src="https://raw.githubusercontent.com/takeiteasy-vmax/takeiteasy-vmax/output/overview-light.svg" width="49%" />
   </picture>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/takeiteasy-vmax/takeiteasy-vmax/output/languages-dark.svg" />
-    <img alt="Languages by code size across public repositories" src="https://raw.githubusercontent.com/takeiteasy-vmax/takeiteasy-vmax/output/languages-light.svg" width="49%" />
+    <img alt="公开仓库编程语言分布" src="https://raw.githubusercontent.com/takeiteasy-vmax/takeiteasy-vmax/output/languages-light.svg" width="49%" />
   </picture>
 </div>
 
 <div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/takeiteasy-vmax/takeiteasy-vmax/output/contribution-snake-dark.svg" />
-    <img alt="Animated snake exploring my GitHub contribution calendar" src="https://raw.githubusercontent.com/takeiteasy-vmax/takeiteasy-vmax/output/contribution-snake.svg" width="100%" />
+    <img alt="过去一年贡献日历 · 动态贪吃蛇" src="https://raw.githubusercontent.com/takeiteasy-vmax/takeiteasy-vmax/output/contribution-snake.svg" width="100%" />
   </picture>
-  <sub>Updated daily with GitHub Actions · Language distribution from public, non-fork repositories (excluding this profile).</sub>
+  <sub>每日通过 GitHub Actions 自动更新 · 编程语言按公开、非复刻仓库的代码字节数统计（不含个人主页仓库）。</sub>
 </div>
 
 ## Selected projects
@@ -82,5 +82,5 @@ flowchart LR
 | [T113 Edge Gateway](https://github.com/takeiteasy-vmax/t113-edge-gateway) | 基于 C 与 Modbus RTU 的嵌入式工业通信网关 · [Build](https://github.com/takeiteasy-vmax/t113-edge-gateway/actions) |
 
 <p align="center">
-  <a href="https://github.com/takeiteasy-vmax?tab=repositories">Repositories</a> · <a href="https://github.com/takeiteasy-vmax?tab=overview">Contribution history</a>
+  <a href="https://github.com/takeiteasy-vmax?tab=repositories">全部仓库</a> · <a href="https://github.com/takeiteasy-vmax?tab=overview">贡献记录</a>
 </p>
