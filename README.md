@@ -1,24 +1,23 @@
-# Hey there, I'm takeiteasy-vmax! 👋
+<h1 align="center">takeiteasy-vmax</h1>
 
-<img align="right" width="310" src="assets/linux-tinkerer.png" alt="An illustrated penguin experimenting with Linux and embedded hardware" />
+<p align="center"><b>Embedded Linux · Systems Programming · ARM</b></p>
 
-### 🐧 An embedded Linux enthusiast
+<p align="center">
+  <a href="https://github.com/takeiteasy-vmax?tab=repositories"><img src="https://img.shields.io/badge/Open%20Source-24292e?style=flat-square&logo=github&logoColor=white" alt="Open source repositories" /></a>
+  <img src="https://img.shields.io/badge/Focus-Embedded%20Linux-7C3AED?style=flat-square&logo=linux&logoColor=white" alt="Embedded Linux" />
+  <a href="https://github.com/takeiteasy-vmax/takeiteasy-vmax/actions/workflows/profile-activity.yml"><img src="https://github.com/takeiteasy-vmax/takeiteasy-vmax/actions/workflows/profile-activity.yml/badge.svg" alt="Profile activity update" /></a>
+</p>
 
-你好！我是一名对嵌入式开发充满兴趣的程序员，尤其喜欢 **Linux、C/C++ 和软硬件结合** 的方向。
+## About me
 
-我对一块开发板从上电、启动 Linux 到跑起来一个真正有用的应用的过程很着迷。平时喜欢折腾开发板、研究系统是怎么工作的、写一些小工具，也会把踩过的坑和有趣的想法记录在这里。
+专注于嵌入式 Linux 系统与应用开发，关注 C/C++ 系统编程、Linux 内核与设备驱动、ARM 平台移植，以及软硬件协同设计。
 
-- 🔧 喜欢探索 Linux 底层与硬件之间的联系
-- 🌱 正在深入学习嵌入式 Linux 系统、驱动和应用开发
-- 💡 对开源软件、智能设备与自动化的小创意很感兴趣
-- 🤝 欢迎一起交流技术、分享项目和有趣的想法
+持续探索从 Bootloader、Kernel、Rootfs 到用户态应用的完整嵌入式软件栈，以项目实践深化对系统架构、外设通信和工程化开发的理解。
 
-<br clear="right" />
-
-## 🛠️ Languages & Tools
+## Tech stack
 
 ![C](https://img.shields.io/badge/C-00599C?style=for-the-badge&logo=c&logoColor=white)
-![C++](https://img.shields.io/badge/C%2B%2B-007ACC?style=for-the-badge&logo=cplusplus&logoColor=white)
+![C++](https://img.shields.io/badge/C%2B%2B-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)
 ![Linux](https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=181818)
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![Shell](https://img.shields.io/badge/Shell-4EAA25?style=for-the-badge&logo=gnubash&logoColor=white)
@@ -26,28 +25,41 @@
 ![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
 ![ARM](https://img.shields.io/badge/ARM-0091BD?style=for-the-badge&logo=arm&logoColor=white)
 
-## 🧭 What I'm exploring
+## Engineering interests
 
-| 🐧 Linux & Systems | 🔌 Hardware & IoT | 🎨 Applications |
-| :--- | :--- | :--- |
-| Linux 系统编程 | ARM 开发板与外设 | Qt / 嵌入式 GUI |
-| 设备树与驱动开发 | UART、I²C、SPI | 多媒体与边缘设备 |
-| Boot、Kernel、Rootfs | TCP/IP、Wi-Fi、RS-485 | 自动化工具和小项目 |
-| 交叉编译与板级移植 | 协议解析与数据采集 | C/C++ 工程实践 |
+- **Linux Systems** · Kernel、设备树、驱动模型、进程与线程、I/O 与内存管理
+- **Embedded Platforms** · ARM、Bootloader、Rootfs、交叉编译及板级移植
+- **Communication & Applications** · UART / SPI / I²C、TCP/IP、Modbus、Qt 与边缘设备
+- **Software Engineering** · 模块化设计、调试与故障定位、自动化测试、持续集成
 
-## 🚀 Things I've been building
-
-这里是一些正在动手实践和迭代的小项目。
-
-| Repositories | Description |
-| :--- | :--- |
-| 📟 [T113 Pocket Tablet](https://github.com/takeiteasy-vmax/t113-pocket-tablet) | Qt 与 Tina Linux 的触屏影音平板 · [CI](https://github.com/takeiteasy-vmax/t113-pocket-tablet/actions) |
-| ⚙️ [T113 Edge Gateway](https://github.com/takeiteasy-vmax/t113-edge-gateway) | C 语言、Modbus RTU 和 Linux 工业串口数据采集 · [CI](https://github.com/takeiteasy-vmax/t113-edge-gateway/actions) |
+## GitHub activity
 
 <div align="center">
-
-  <a href="https://github.com/takeiteasy-vmax?tab=repositories"><img src="https://img.shields.io/badge/All%20repositories-7C3AED?style=for-the-badge&logo=github&logoColor=white" alt="All repositories" /></a>
-  <a href="https://github.com/takeiteasy-vmax?tab=overview"><img src="https://img.shields.io/badge/Dev%20activity-0EA5A4?style=for-the-badge&logo=github&logoColor=white" alt="Development activity" /></a>
-
-  <p>✨ Thanks for stopping by. Happy hacking!</p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/takeiteasy-vmax/takeiteasy-vmax/output/overview-dark.svg" />
+    <img alt="GitHub contribution statistics for the past year" src="https://raw.githubusercontent.com/takeiteasy-vmax/takeiteasy-vmax/output/overview-light.svg" width="49%" />
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/takeiteasy-vmax/takeiteasy-vmax/output/languages-dark.svg" />
+    <img alt="Languages by code size across public repositories" src="https://raw.githubusercontent.com/takeiteasy-vmax/takeiteasy-vmax/output/languages-light.svg" width="49%" />
+  </picture>
 </div>
+
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/takeiteasy-vmax/takeiteasy-vmax/output/contribution-snake-dark.svg" />
+    <img alt="Animated snake exploring my GitHub contribution calendar" src="https://raw.githubusercontent.com/takeiteasy-vmax/takeiteasy-vmax/output/contribution-snake.svg" width="100%" />
+  </picture>
+  <sub>Updated daily with GitHub Actions · Language distribution from public, non-fork repositories (excluding this profile).</sub>
+</div>
+
+## Selected projects
+
+| Repository | Description |
+| :--- | :--- |
+| [T113 Pocket Tablet](https://github.com/takeiteasy-vmax/t113-pocket-tablet) | 基于 Tina Linux 与 Qt 的触屏影音终端 · [Build](https://github.com/takeiteasy-vmax/t113-pocket-tablet/actions) |
+| [T113 Edge Gateway](https://github.com/takeiteasy-vmax/t113-edge-gateway) | 基于 C 与 Modbus RTU 的嵌入式工业通信网关 · [Build](https://github.com/takeiteasy-vmax/t113-edge-gateway/actions) |
+
+<p align="center">
+  <a href="https://github.com/takeiteasy-vmax?tab=repositories">Repositories</a> · <a href="https://github.com/takeiteasy-vmax?tab=overview">Contribution history</a>
+</p>
