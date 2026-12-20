@@ -1,6 +1,6 @@
-<h1 align="center">takeiteasy-vmax</h1>
+<h1 align="center">About me · takeiteasy-vmax</h1>
 
-<p align="center"><b>Embedded Linux · Systems Programming · ARM</b></p>
+<p align="center"><b>Embedded Linux Developer · Kernel &amp; Device Drivers · ARM</b></p>
 
 <p align="center">
   <a href="https://github.com/takeiteasy-vmax?tab=repositories"><img src="https://img.shields.io/badge/Open%20Source-24292e?style=flat-square&logo=github&logoColor=white" alt="Open source repositories" /></a>
@@ -10,9 +10,15 @@
 
 ## About me
 
-专注于嵌入式 Linux 系统与应用开发，关注 C/C++ 系统编程、Linux 内核与设备驱动、ARM 平台移植，以及软硬件协同设计。
+在职嵌入式 Linux 开发工程师，持续深入 Linux 系统开发与 ARM 平台实践，尤其关注 **Linux 内核、底层驱动及 BSP 开发**。
 
-持续探索从 Bootloader、Kernel、Rootfs 到用户态应用的完整嵌入式软件栈，以项目实践深化对系统架构、外设通信和工程化开发的理解。
+### Platform journey
+
+**STM32F103C8T6** → **全志 V3s** → **RK3566** → **全志 T113** → **RK3576 / RV1126B**
+
+最初从 STM32F103C8T6 智能小车项目接触嵌入式开发，在 MCU 外设控制与软硬件联调中建立基础。随后逐步转向嵌入式 Linux，从全志 V3s 起步，经历 RK3566、全志 T113 平台的开发实践，现阶段主要关注 RK3576 与 RV1126B。
+
+在持续迭代硬件平台的过程中，我的技术兴趣逐渐深入 Linux 软件栈的底层，重点关注设备树、内核驱动模型、外设驱动、BSP 移植与系统级调试，并持续探索硬件与 Linux 内核之间的协同机制。
 
 ## Tech stack
 
@@ -27,7 +33,8 @@
 
 ## Engineering interests
 
-- **Linux Systems** · Kernel、设备树、驱动模型、进程与线程、I/O 与内存管理
+- **Linux Kernel & Drivers** · 设备树、驱动模型、外设接口、内核调试与 BSP 移植
+- **System Programming** · 进程与线程、I/O、内存管理、C/C++
 - **Embedded Platforms** · ARM、Bootloader、Rootfs、交叉编译及板级移植
 - **Communication & Applications** · UART / SPI / I²C、TCP/IP、Modbus、Qt 与边缘设备
 - **Software Engineering** · 模块化设计、调试与故障定位、自动化测试、持续集成
