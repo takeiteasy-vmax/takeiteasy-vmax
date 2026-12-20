@@ -1,10 +1,7 @@
 #!/usr/bin/env python3
-"""Render GitHub profile cards from live API data. Requires only Python stdlib."""
+"""Render the Linux workbench and live public language distribution."""
 import json
 import os
-import re
-import sys
-import xml.etree.ElementTree as ET
 from collections import Counter
 from html import escape
 from pathlib import Path
@@ -27,52 +24,14 @@ THEMES = {
 }
 
 
-def request(path, token, payload=None):
-    body = json.dumps(payload).encode() if payload is not None else None
-    req = Request(API + path, data=body, headers={
+def request(path, token):
+    req = Request(API + path, headers={
         "Authorization": f"Bearer {token}",
         "Accept": "application/vnd.github+json",
-        "Content-Type": "application/json",
-        "User-Agent": "profile-activity-workflow",
+        "User-Agent": "profile-workbench-workflow",
     })
     with urlopen(req, timeout=30) as response:
         return json.load(response)
-
-
-def contribution_data(user, token):
-    result = request("/graphql", token, {"query": """
-        query($login: String!) {
-          user(login: $login) {
-            contributionsCollection {
-              totalCommitContributions
-              contributionCalendar {
-                totalContributions
-                weeks { contributionDays { date weekday contributionCount } }
-              }
-            }
-          }
-        }
-        """, "variables": {"login": user}})
-    if result.get("errors"):
-        raise RuntimeError(f"GitHub GraphQL failed: {result['errors']}")
-    collection = result["data"]["user"]["contributionsCollection"]
-    calendar = collection["contributionCalendar"]
-    days = sorted((day["date"], day["contributionCount"])
-                  for week in calendar["weeks"] for day in week["contributionDays"])
-    active = longest = streak = 0
-    for _, count in days:
-        if count > 0:
-            active += 1
-            streak += 1
-            longest = max(longest, streak)
-        else:
-            streak = 0
-    return [
-        ("贡献次数", calendar["totalContributions"]),
-        ("提交次数", collection["totalCommitContributions"]),
-        ("活跃天数", active),
-        ("最长连续贡献", f"{longest} 天"),
-    ], calendar
 
 
 def languages(user, token):
@@ -116,19 +75,6 @@ def shell(title, label, theme, body):
             f'{text(24, 32, title, theme["fg"], 17, True)}{body}</g></svg>')
 
 
-def overview_card(metrics, theme):
-    parts = [text(24, 51, "过去一年", theme["muted"], 12)]
-    for index, (label, value) in enumerate(metrics):
-        x = 24 + (index % 2) * 209
-        y = 72 + (index // 2) * 66
-        parts.append(rect(x, y, 193, 57, theme["track"], 7))
-        parts.append(text(x + 11, y + 19, label, theme["muted"], 11))
-        display = f"{value:,}" if isinstance(value, int) else value
-        parts.append(text(x + 11, y + 44, display, theme["accent"], 23, True))
-    description = "，".join(f"{label}：{value}" for label, value in metrics)
-    return shell("贡献统计", description, theme, "".join(parts))
-
-
 def language_card(values, theme):
     total = sum(value for _, value in values)
     parts = [text(24, 51, "公开源码 · 按字节统计", theme["muted"], 12)]
@@ -155,98 +101,47 @@ def language_card(values, theme):
     return shell("编程语言分布", description, theme, "".join(parts))
 
 
-def label_snake(svg, calendar, theme):
-    """Annotate Platane/snk's original SVG without changing its CSS animation."""
-    root = ET.fromstring(svg)
-    old_x, old_y, old_width, old_height = map(float, root.attrib["viewBox"].split())
-    cells = {
-        (float(node.attrib["x"]), float(node.attrib["y"]))
-        for node in root.iter()
-        if node.tag.endswith("}rect") and node.attrib.get("class", "").split()[:1] == ["c"]
-    }
-    columns = sorted({x for x, _ in cells})
-    rows = sorted({y for _, y in cells})
-    weeks = calendar["weeks"]
-    if len(columns) != len(weeks) or len(rows) != 7:
-        raise ValueError("The contribution calendar does not match the generated snake")
-
-    expected = {(columns[index], rows[day["weekday"]])
-                for index, week in enumerate(weeks) for day in week["contributionDays"]}
-    if cells != expected:
-        raise ValueError("Contribution dates changed while the snake was being generated")
-
-    # The snake can leave the calendar itself. Keep static labels outside its original viewport.
-    left = min(old_x - 44, columns[0] - 48)
-    top = old_y - 48
-    right = old_x + old_width
-    original_bottom = old_y + old_height
-    bottom = original_bottom + 30
-    width, height = right - left, bottom - top
-    total = calendar["totalContributions"]
-    title = f"过去一年共 {total:,} 次贡献"
-    labels = [text(left + 10, top + 21, title, theme["fg"], 16, True)]
-
-    # The contribution API enumerates weeks in the same order as snk.
-    month_labels = []
-    last_month = None
-    for index, week in enumerate(weeks):
-        for day in week["contributionDays"]:
-            month_key = day["date"][:7]
-            if month_key != last_month:
-                month_labels.append((columns[index], f"{int(month_key[-2:])}月"))
-                last_month = month_key
-    if len(month_labels) > 1 and month_labels[1][0] - month_labels[0][0] < 30:
-        month_labels.pop(0)
-    previous = -9999
-    for x, month in month_labels:
-        if x - previous >= 30 and x + 27 <= right:
-            labels.append(text(x, old_y - 9, month, theme["muted"], 12))
-            previous = x
-    for weekday, label in [(1, "周一"), (3, "周三"), (5, "周五")]:
-        labels.append(text(old_x - 6, rows[weekday] + 10, label, theme["muted"], 12, anchor="end"))
-
-    legend_x = right - 185
-    legend_y = original_bottom + 17
-    labels.append(text(legend_x, legend_y, "更少", theme["muted"], 12))
-    for index in range(5):
-        color = re.search(rf"--c{index}:([^;}}]+)", svg).group(1)
-        labels.append(rect(legend_x + 32 + index * 16, legend_y - 10, 12, 12, color, 2))
-    labels.append(text(legend_x + 114, legend_y, "更多", theme["muted"], 12))
-
-    # Modify the viewport only, so original cell positions and keyframes remain intact.
-    opening_end = svg.index(">") + 1
-    opening = svg[:opening_end]
-    opening = re.sub(r'viewBox="[^"]+"', f'viewBox="{left:g} {top:g} {width:g} {height:g}"', opening, count=1)
-    opening = re.sub(r'width="[^"]+"', f'width="{width:g}"', opening, count=1)
-    opening = re.sub(r'height="[^"]+"', f'height="{height:g}"', opening, count=1)
-    overlay = ('<g font-family="system-ui, -apple-system, Segoe UI, Microsoft YaHei, PingFang SC, '
-               'Noto Sans CJK SC, sans-serif">' + "".join(labels) + '</g>')
-    original_body = svg[opening_end:svg.rindex("</svg>")]
-    return opening + f"<title>{escape(title)} · 动态贪吃蛇</title>" + original_body + overlay + "</svg>"
-
-
-def annotate_snake_files():
-    calendar = json.loads((OUT / "calendar.json").read_text(encoding="utf-8"))
-    for name, theme in [("contribution-snake.svg", THEMES["light"]),
-                        ("contribution-snake-dark.svg", THEMES["dark"])]:
-        path = OUT / name
-        path.write_text(label_snake(path.read_text(encoding="utf-8"), calendar, theme), encoding="utf-8")
+def terminal_card(theme):
+    """Illustrate a Linux boot sequence with no live device or account metrics."""
+    stages = [
+        ("U-Boot", "加载内核镜像与 DTB"),
+        ("Kernel", "初始化内核及设备子系统"),
+        ("Drivers", "设备树匹配、驱动 probe"),
+        ("Rootfs", "挂载根文件系统"),
+        ("User space", "启动用户态应用与服务"),
+    ]
+    parts = [text(426, 31, "流程示意", theme["muted"], 11, anchor="end"),
+             rect(16, 45, 418, 155, theme["track"], 8)]
+    rules = [".boot-line{opacity:1;animation-duration:12s;animation-iteration-count:infinite;animation-timing-function:steps(1,end)}",
+             "@keyframes cursor{0%,49%{opacity:1}50%,100%{opacity:0}}",
+             ".cursor{animation:cursor 1s step-end infinite}"]
+    for index, (stage, explanation) in enumerate(stages):
+        start = index * 11
+        rules.append(f"@keyframes boot{index}{{0%{{opacity:0}}{start + 1}%{{opacity:1}}94%{{opacity:1}}100%{{opacity:0}}}}")
+        rules.append(f".boot{index}{{animation-name:boot{index}}}")
+        y = 67 + index * 23
+        parts.append(f'<g class="boot-line boot{index}">')
+        parts.append(text(27, y, f"[{index + 1:02d}]", theme["accent"], 11, True))
+        parts.append(text(66, y, stage, theme["fg"], 12, True))
+        parts.append(text(155, y, explanation, theme["muted"], 12))
+        parts.append('</g>')
+    rules.append("@media (prefers-reduced-motion:reduce){.boot-line,.cursor{animation:none;opacity:1}}")
+    parts.append(text(27, 189, "$", theme["accent"], 13, True))
+    parts.append(text(42, 189, "dmesg | tail", theme["fg"], 12))
+    parts.append(f'<g class="cursor">{rect(124, 178, 7, 12, theme["accent"], 1)}</g>')
+    parts.insert(0, "<style>" + "".join(rules) + "</style>")
+    return shell("Linux 启动终端", "Linux 启动链路动画：从 U-Boot、Kernel、Drivers、Rootfs 到用户态应用的流程示意", theme, "".join(parts))
 
 
 def main():
-    if "--label-snake" in sys.argv:
-        annotate_snake_files()
-        return
     user = os.environ["PROFILE_USER"]
     token = os.environ["GITHUB_TOKEN"]
-    metrics, calendar = contribution_data(user, token)
     distribution = languages(user, token)
     OUT.mkdir(exist_ok=True)
-    (OUT / "calendar.json").write_text(json.dumps(calendar), encoding="utf-8")
     for name, theme in THEMES.items():
-        (OUT / f"overview-{name}.svg").write_text(overview_card(metrics, theme), encoding="utf-8")
+        (OUT / f"linux-terminal-{name}.svg").write_text(terminal_card(theme), encoding="utf-8")
         (OUT / f"languages-{name}.svg").write_text(language_card(distribution, theme), encoding="utf-8")
-    print("Generated four cards from GitHub APIs.")
+    print("Generated boot animation and live GitHub language cards.")
 
 
 if __name__ == "__main__":
